@@ -131,12 +131,13 @@ p { margin: 0; }
   .mock { max-width: 560px; margin: 10px auto 40px; width: 100%; }
 }
 @media (max-width: 560px) {
-  .hero { padding-top: 40px; }
+  .hero { padding-top: 40px; z-index: 1; }
+  .hero .mock { margin-bottom: 56px; }
   .win-body { grid-template-columns: 1fr; }
   .win-side { display: none; }
   .win-main { padding: 12px; gap: 10px; }
   .mock .uni.hero-uni { width: 130px; right: -8px; bottom: -40px; }
-  .bubble { right: auto; left: 12px; bottom: auto; top: -18px; font-size: .8rem; border-radius: 16px 16px 16px 4px; }
+  .bubble { right: 112px; bottom: -30px; font-size: .8rem; border-radius: 16px 16px 4px 16px; transform-origin: 100% 100%; }
 }
 
 /* ---------- Uni (desenho do app) ---------- */
