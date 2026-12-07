@@ -10,6 +10,11 @@
   h1{margin:16px 0 4px;font-size:28px}
   p{margin:4px 0;color:#9fb0cc}
   b{color:#22c55e}
+  .dl{display:inline-flex;align-items:center;gap:10px;margin:22px 0 10px;padding:14px 26px;border-radius:14px;background:#22c55e;color:#06210f;font-weight:700;font-size:17px;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 24px rgba(34,197,94,.28)}
+  .dl:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(34,197,94,.38)}
+  .dl svg{animation:bob 1.6s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(3px)}}
+  small{display:block;color:#7f90ad;font-size:13px;max-width:360px;margin:6px auto 0;line-height:1.45}
 </style>
 </head>
 <body>
@@ -21,8 +26,13 @@
     <circle cx="32" cy="20" r="4" fill="#fff"/>
   </svg>
   <h1>Unify</h1>
-  <p>Endereço de atualização do app para Windows.</p>
+  <p>Finanças, saúde, rotina e estudo em um só app, de graça.</p>
+  <a class="dl" href="https://github.com/dudu151/unify-update/releases/latest/download/Unify-Setup.exe">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+    Baixar para Windows
+  </a>
   <p>Versão mais nova: <b id="v">…</b></p>
+  <small>No instalador você escolhe a pasta ou o disco. Se o Unify já estiver instalado, ele oferece atualizar ou desinstalar. Depois de instalado, o próprio app avisa quando tem versão nova.</small>
 </div>
 <script>
 fetch("manifest.json",{cache:"no-store"}).then(r=>r.json()).then(m=>{document.getElementById("v").textContent=m.version}).catch(()=>{document.getElementById("v").textContent="?"});
