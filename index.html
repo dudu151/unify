@@ -1,41 +1,1116 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unify · atualizações</title>
-<style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1b33;color:#e8edf7;font:16px/1.5 system-ui,Segoe UI,sans-serif}
-  .c{text-align:center;padding:32px}
-  h1{margin:16px 0 4px;font-size:28px}
-  p{margin:4px 0;color:#9fb0cc}
-  b{color:#22c55e}
-  .dl{display:inline-flex;align-items:center;gap:10px;margin:22px 0 10px;padding:14px 26px;border-radius:14px;background:#22c55e;color:#06210f;font-weight:700;font-size:17px;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 24px rgba(34,197,94,.28)}
-  .dl:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(34,197,94,.38)}
-  .dl svg{animation:bob 1.6s ease-in-out infinite}
-  @keyframes bob{50%{transform:translateY(3px)}}
-  small{display:block;color:#7f90ad;font-size:13px;max-width:360px;margin:6px auto 0;line-height:1.45}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unify: seus apps do dia a dia em um só, de graça</title>
+  <meta name="description" content="Finanças, saúde, rotina, estudo, religião e amigos em um só app. Grátis, leve, sem anúncios. Para Windows e Android, com sincronização entre PC e celular.">
+  <meta name="theme-color" content="#0a0f1d">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Unify: seus apps do dia a dia em um só">
+  <meta property="og:description" content="Finanças, saúde, rotina, estudo, religião e amigos em um só app. Grátis e sem anúncios.">
+  <meta property="og:image" content="https://dudu151.github.io/unify-update/icon.png">
+  <meta property="og:url" content="https://dudu151.github.io/unify-update/">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
-<div class="c">
-  <svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true">
-    <rect width="64" height="64" rx="14" fill="#1b2a4a"/>
-    <path d="M18 14v20a14 14 0 0 0 14 14" fill="none" stroke="#3b82f6" stroke-width="7" stroke-linecap="round"/>
-    <path d="M32 48a14 14 0 0 0 14-14V14" fill="none" stroke="#22c55e" stroke-width="7" stroke-linecap="round"/>
-    <circle cx="32" cy="20" r="4" fill="#fff"/>
-  </svg>
-  <h1>Unify</h1>
-  <p>Finanças, saúde, rotina e estudo em um só app, de graça.</p>
-  <a class="dl" href="https://github.com/dudu151/unify-update/releases/latest/download/Unify-Setup.exe">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
-    Baixar para Windows
-  </a>
-  <p>Versão mais nova: <b id="v">…</b></p>
-  <small>No instalador você escolhe a pasta ou o disco. Se o Unify já estiver instalado, ele oferece atualizar ou desinstalar. Depois de instalado, o próprio app avisa quando tem versão nova.</small>
-</div>
-<script>
-fetch("manifest.json",{cache:"no-store"}).then(r=>r.json()).then(m=>{document.getElementById("v").textContent=m.version}).catch(()=>{document.getElementById("v").textContent="?"});
-</script>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Unify, início"><img src="icon.svg" alt="" width="34" height="34">Unify</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" id="menu" aria-label="Seções">
+      <a href="#inicio">Início</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#download">Download</a>
+      <a href="#perguntas">Perguntas</a>
+      <a href="privacidade.html">Privacidade</a>
+      <a href="termos.html">Termos</a>
+      <a class="btn sm win" href="#download">Baixar grátis</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- ================= Início ================= -->
+<section class="hero" id="inicio">
+  <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div>
+      <span class="pill"><b>Grátis</b> Windows <span data-v="win">…</span> · Android <span data-v="android">…</span></span>
+      <h1>Seus apps do dia a dia em <span class="grad">um só app</span>.</h1>
+      <p class="lead">Gastos, água, treino, tarefas, estudo, Bíblia e amigos no mesmo lugar. Sem anúncio, sem assinatura, leve até em PC fraco. E o Uni, seu mascote, cresce junto com você.</p>
+      <div class="cta">
+        <a class="btn lg win" href="https://github.com/dudu151/unify-update/releases/latest/download/Unify-Setup.exe">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.4-1v7H3zM11.4 4.4 21 3v8.6h-9.6zM3 12.4h7.4v7.1L3 18.4zM11.4 12.4H21V21l-9.6-1.3z"/></svg>
+          <span class="two">Baixar para Windows<small>Versão <span data-v="win">…</span></small></span>
+        </a>
+        <a class="btn lg and" href="Unify.apk" download>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="--hole:#e9fbf2"><path d="M7.6 6.2 6.3 4.1M16.4 6.2l1.3-2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4.5 13.2a7.5 7.5 0 0 1 15 0z"/><circle cx="9" cy="10.4" r="1.05" fill="var(--hole)"/><circle cx="15" cy="10.4" r="1.05" fill="var(--hole)"/><rect x="4.5" y="14.2" width="15" height="7" rx="2"/></svg>
+          <span class="two">Baixar para Android<small>Versão <span data-v="android">…</span> · beta</small></span>
+        </a>
+      </div>
+      <div class="facts">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sem anúncios</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Funciona sem internet</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PC e celular juntos</span>
+      </div>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="win-mock">
+        <div class="win-bar"><i></i><i></i><i></i><span>Unify · Início</span></div>
+        <div class="win-body">
+          <div class="win-side"><i style="--c:var(--green)"></i><i style="--c:var(--orange)"></i><i style="--c:var(--purple)"></i><i style="--c:var(--blue)"></i><i style="--c:var(--gold)"></i><i style="--c:var(--pink)"></i></div>
+          <div class="win-main">
+            <div class="tile ring">
+              <div>
+                <h4>Saldo do mês</h4>
+                <svg class="ring-svg" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="40" fill="none" stroke-width="10"/><circle class="fg" cx="50" cy="50" r="40" fill="none" stroke-width="10" stroke-linecap="round" transform="rotate(-90 50 50)"/></svg>
+                <div class="ring-txt"><b>+R$ 1.102,61</b><small>sobrou este mês</small></div>
+              </div>
+            </div>
+            <div class="tile">
+              <h4>Água</h4>
+              <div class="big">1,5 <small class="muted">/ 2 L</small></div>
+              <div class="bar"><i style="--w:75%;--c:var(--blue)"></i></div>
+            </div>
+            <div class="tile">
+              <h4>Missões de hoje</h4>
+              <ul class="checks"><li class="ok">Ler Lucas 3</li><li class="ok">Treino A</li><li>Estudar 30 min</li></ul>
+            </div>
+            <div class="tile wide">
+              <div class="xp"><h4>Nível 12</h4><div class="bar"><i style="--w:64%;--c:var(--purple)"></i></div><small>640 / 1000 XP</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="bubble">Bora bater as metas de hoje?</span>
+      <span class="uni happy wave hero-uni"><svg class="mascot-svg " viewBox="0 0 120 120" width="220" height="220" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="msxwvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="msxwvgc"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="30" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(1) translate(-60 -109)">
+     <g class="m-all">
+      <path d="M32 70q-10 24 4 34l12-14zM88 70q10 24-4 34l-12-14z" fill="#2f6fed" opacity=".9"/>
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#msxwvg)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      
+      <g class="m-out m-out-hat"><path d="M28 62Q28 20 60 20Q92 20 92 62" stroke="#343a40" stroke-width="5" fill="none"/><rect x="21" y="52" width="13" height="20" rx="6" fill="#e64980"/><rect x="86" y="52" width="13" height="20" rx="6" fill="#e64980"/></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Recursos ================= -->
+<section class="sec alt" id="recursos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Tudo em um</span>
+      <h2>Seis apps que você usaria separados</h2>
+      <p>Cada parte conversa com a outra: o treino vira missão, a leitura da Bíblia conta no plano, o gasto entra no resumo da semana.</p>
+    </div>
+    <div class="feats">
+      <article class="feat reveal" style="--c:var(--green)">
+        <div class="feat-top"><span class="uni happy" style="--d:.2s"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="m265s1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f9e6e"/><stop offset="1" stop-color="#34c08c"/></linearGradient>
+      <clipPath id="m265s1c"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f9e6e"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#34c08c"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f9e6e"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#34c08c"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f9e6e"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#34c08c"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#m265s1)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#34c08c" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#34c08c"/>
+      <g class="m-out m-out-hand"><ellipse cx="102" cy="90" rx="12" ry="9.5" fill="#f783ac"/><circle cx="113" cy="88" r="4.2" fill="#faa2c1"/><circle cx="112" cy="87" r=".9" fill="#c2255c"/><circle cx="114" cy="89" r=".9" fill="#c2255c"/><path d="M95 82l2-5 4 4z" fill="#f06595"/><rect x="97" y="81" width="9" height="2" rx="1" fill="#c2255c"/><circle cx="101.5" cy="74" r="5" fill="#ffd43b" stroke="#e0a800" stroke-width="1.5"/><path d="M95 99v3M109 99v3" stroke="#f06595" stroke-width="3" stroke-linecap="round"/></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><h3>Finanças<small>Para onde vai o seu dinheiro</small></h3></div>
+        <ul class="ticks"><li>Receitas, despesas, contas e cartões de crédito</li><li>Saldo do mês, categorias e limites de gasto</li><li>Assinaturas e testes grátis lembrados</li><li>Importa fatura e extrato (PDF, OFX, CSV)</li></ul>
+      </article>
+      <article class="feat reveal" style="--c:var(--orange);--rd:.08s">
+        <div class="feat-top"><span class="uni happy" style="--d:.6s"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="m8v8x2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8553e"/><stop offset="1" stop-color="#ff8f4d"/></linearGradient>
+      <clipPath id="m8v8x2c"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#e8553e"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#ff8f4d"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#e8553e"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#ff8f4d"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#e8553e"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#ff8f4d"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#m8v8x2)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#ff8f4d" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#ff8f4d"/>
+      <g class="m-out m-out-neck"><path d="M42 82Q60 102 78 82" stroke="#1c7ed6" stroke-width="2" fill="none"/><rect x="53" y="91" width="16" height="9" rx="3.5" fill="#adb5bd" stroke="#495057" stroke-width="1.5"/><rect x="66" y="92" width="6" height="4" rx="1" fill="#868e96"/><circle cx="57" cy="95.5" r="2.5" fill="#495057"/></g><g class="m-out m-out-hand"><rect x="88" y="86" width="18" height="4" rx="2" fill="#495057"/><rect x="84" y="80" width="6" height="16" rx="2" fill="#343a40"/><rect x="104" y="80" width="6" height="16" rx="2" fill="#343a40"/></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><h3>Saúde<small>Corpo em dia</small></h3></div>
+        <ul class="ticks"><li>Água, calorias e alimentos</li><li>Treinos com fichas e dias da semana</li><li>Peso, medidas e metas diárias</li><li>Remédios com alarme</li></ul>
+      </article>
+      <article class="feat reveal" style="--c:var(--purple);--rd:.16s">
+        <div class="feat-top"><span class="uni happy" style="--d:1s"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mb67vp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7451f0"/><stop offset="1" stop-color="#9b80ff"/></linearGradient>
+      <clipPath id="mb67vpc"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#7451f0"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#9b80ff"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#7451f0"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#9b80ff"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#7451f0"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#9b80ff"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mb67vp)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#9b80ff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#9b80ff"/>
+      <g class="m-out m-out-hand"><rect x="89" y="80" width="15" height="15" rx="3.5" fill="#fff" stroke="#adb5bd" stroke-width="2"/><path d="M104 84q6 0 6 4.5t-6 4.5" stroke="#adb5bd" stroke-width="2" fill="none"/><rect x="91" y="82" width="11" height="3" rx="1" fill="#8d5524"/><path d="M93 76q-2-4 1-7M99 76q-2-4 1-7" stroke="#adb5bd" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><h3>Rotina<small>Seu dia organizado</small></h3></div>
+        <ul class="ticks"><li>Tarefas, agenda e alarmes</li><li>Hábitos para criar e para largar</li><li>Humor do dia, ciclo e notas rápidas</li><li>Lista de compras dividida com a família</li></ul>
+      </article>
+      <article class="feat reveal" style="--c:var(--blue)">
+        <div class="feat-top"><span class="uni happy" style="--d:.4s"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mexhsi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6fed"/><stop offset="1" stop-color="#6b93ff"/></linearGradient>
+      <clipPath id="mexhsic"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#2f6fed"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#6b93ff"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#2f6fed"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#6b93ff"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#2f6fed"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#6b93ff"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mexhsi)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#6b93ff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#6b93ff"/>
+      <g class="m-out m-out-face"><circle cx="49" cy="60" r="10" fill="#fff" fill-opacity=".15" stroke="#1d2433" stroke-width="3"/><circle cx="71" cy="60" r="10" fill="#fff" fill-opacity=".15" stroke="#1d2433" stroke-width="3"/><path d="M59 59h2" stroke="#1d2433" stroke-width="3"/></g><g class="m-out m-out-hat"><path d="M44 28V38Q60 46 76 38V28L60 34Z" fill="#343a40"/><path d="M60 10L94 22L60 34L26 22Z" fill="#1d2433"/><path d="M60 22L86 26V42" stroke="#ffd43b" stroke-width="2" fill="none"/><path d="M83 42h6l-1 8h-4z" fill="#ffd43b"/></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><h3>Estudo<small>Foco de verdade</small></h3></div>
+        <ul class="ticks"><li>Matérias, tarefas e tempo estudado</li><li>Modo foco com pomodoro</li><li>Leitor de PDF com marcador e destaque</li><li>Ouvir a página em voz alta</li></ul>
+      </article>
+      <article class="feat reveal" style="--c:var(--gold);--rd:.08s">
+        <div class="feat-top"><span class="uni happy" style="--d:.8s"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="moxn5m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98d14"/><stop offset="1" stop-color="#f5c04a"/></linearGradient>
+      <clipPath id="moxn5mc"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#c98d14"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#f5c04a"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#c98d14"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#f5c04a"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#c98d14"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#f5c04a"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#moxn5m)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#f5c04a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#f5c04a"/>
+      <g class="m-out m-out-hat"><ellipse cx="60" cy="11" rx="21" ry="5.5" fill="none" stroke="#ffd43b" stroke-width="4.5"/><ellipse cx="60" cy="10" rx="21" ry="5.5" fill="none" stroke="#fff9db" stroke-width="1.5"/><path d="M86 4l1.12 2.88 2.88 1.12-2.88 1.12-1.12 2.88-1.12-2.88-2.88-1.12 2.88-1.12z" fill="#fff3bf"/></g><g class="m-out m-out-hand"><g transform="rotate(-10 97 88)"><rect x="86" y="74" width="22" height="28" rx="2.5" fill="#5c3a1a"/><rect x="88" y="74" width="2.5" height="28" fill="#3d2610"/><path d="M98 80v14M93.5 85h9" stroke="#ffd43b" stroke-width="2.4" stroke-linecap="round"/><rect x="106" y="76" width="2" height="24" fill="#f1dca7"/></g></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><h3>Religião<small>Fé no dia a dia</small></h3></div>
+        <ul class="ticks"><li>Versículo do dia e plano de leitura bíblica</li><li>Marque os capítulos já lidos</li><li>Lectio divina guiada, passo a passo</li><li>Terço guiado com áudio e catequese</li></ul>
+      </article>
+      <article class="feat reveal" style="--c:var(--pink);--rd:.16s">
+        <div class="feat-top"><span class="uni happy" style="--d:1.2s"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="m87z77" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d93d76"/><stop offset="1" stop-color="#ff6fa8"/></linearGradient>
+      <clipPath id="m87z77c"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#d93d76"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#ff6fa8"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#d93d76"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#ff6fa8"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#d93d76"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#ff6fa8"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#m87z77)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#ff6fa8" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#ff6fa8"/>
+      <g class="m-out m-out-hat"><path d="M46 34L60 2L74 34Z" fill="#7048e8"/><path d="M50 25L67 18M54 33L71 26" stroke="#ffd43b" stroke-width="3"/><circle cx="60" cy="3" r="5" fill="#ffd43b"/></g><g class="m-out m-out-hand"><rect x="94" y="80" width="6" height="20" rx="3" fill="#343a40" transform="rotate(20 97 90)"/><circle cx="100" cy="75" r="7.5" fill="#adb5bd" stroke="#495057" stroke-width="2"/><path d="M95 73h10M95 77h10" stroke="#868e96" stroke-width="1"/></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><h3>Amigos e jogo<small>Motivação que dura</small></h3></div>
+        <ul class="ticks"><li>Missões diárias, XP, níveis e conquistas</li><li>Amigos, ranking e desafios</li><li>Chat cifrado de ponta a ponta</li><li>Resumo da semana com tudo que você fez</li></ul>
+      </article>
+    </div>
+    <div class="extras reveal">
+      <span class="chip" style="--c:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>Comando de voz</span>
+      <span class="chip" style="--c:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Tema claro, escuro e automático</span>
+      <span class="chip" style="--c:var(--orange)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg>Lembretes e alarmes</span>
+      <span class="chip" style="--c:var(--purple)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 19h16"/></svg>Backup em arquivo</span>
+      <span class="chip" style="--c:var(--pink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4M7 7v10M11 4v16M15 8v8M19 11v2"/></svg>Sons e animações</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Uni ================= -->
+<section class="sec" id="uni">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="--c:var(--purple)">Conheça o Uni</span>
+      <h2>Cuide de você e ele cresce junto</h2>
+      <p>Cada missão feita dá XP. Você sobe de nível e o Uni sai do ovo, vira filhote, broto, jovem, herói e lenda. O humor dele muda com o seu dia.</p>
+    </div>
+    <div class="grow reveal">
+      <div class="stage"><span class="uni happy" style="width:56px;--d:0s"><svg class="mascot-svg egg" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="mk87pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ffe3a3"/></linearGradient>
+        <radialGradient id="mk87pgg"><stop offset="0" stop-color="#2f6fed" stop-opacity=".55"/><stop offset="1" stop-color="#2f6fed" stop-opacity="0"/></radialGradient></defs>
+      <ellipse class="m-shadow" cx="60" cy="108" rx="30" ry="6" fill="#000" opacity=".14"/>
+      <circle class="m-glow" cx="60" cy="64" r="56" fill="url(#mk87pgg)"/>
+      <g class="m-egg">
+        <path d="M60 14C38 14 26 50 26 72c0 22 15 34 34 34s34-12 34-34C94 50 82 14 60 14z" fill="url(#mk87pg)" stroke="#e0b35a" stroke-width="3"/>
+        <circle cx="46" cy="52" r="7" fill="#1f7a5a" opacity=".6"/><circle cx="74" cy="70" r="9" fill="#2f6fed" opacity=".5"/><circle cx="52" cy="88" r="5" fill="#1f7a5a" opacity=".45"/><circle cx="72" cy="40" r="4" fill="#2f6fed" opacity=".45"/>
+        <ellipse cx="46" cy="34" rx="7" ry="4" fill="#fff" opacity=".7" transform="rotate(-30 46 34)"/>
+        <path d="M40 40l8 6-5 6 7 5" fill="none" stroke="#b7862a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M80 34l-6 7 6 4-4 7" fill="none" stroke="#b7862a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-peek"><circle cx="54" cy="62" r="3" fill="#1d2433"/><circle cx="66" cy="62" r="3" fill="#1d2433"/></g>
+      </g>
+      
+    </svg></span><b>Ovo</b><small>nível 1</small></div>
+      <div class="stage"><span class="uni happy" style="width:66px;--d:.3s"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mi8y24" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="mi8y24c"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="24" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.8) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mi8y24)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M58 30q-4-10 2-14q-1 7 4 10q2-6 6-6q-3 5-2 10" fill="#1f7a5a" stroke="#1f7a5a" stroke-width="2" stroke-linejoin="round"/>
+      
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><b>Filhote</b><small>nível 3</small></div>
+      <div class="stage"><span class="uni happy" style="width:78px;--d:.6s"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mx8682" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="mx8682c"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="26.1" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.87) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mx8682)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M60 30c0-8 0-12 0-14" stroke="#2b8a3e" stroke-width="3" stroke-linecap="round"/><path d="M60 18c-10-8-18-2-16 4 8 2 12 0 16-4zM60 16c8-8 18-4 16 2-8 3-12 1-16-2z" fill="#51cf66"/>
+      
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><b>Broto</b><small>nível 6</small></div>
+      <div class="stage"><span class="uni happy" style="width:90px;--d:.9s"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mugp35" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="mugp35c"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mugp35)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#2f6fed" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#2f6fed"/>
+      
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><b>Jovem</b><small>nível 10</small></div>
+      <div class="stage"><span class="uni happy" style="width:102px;--d:1.2s"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mlmk7c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="mlmk7cc"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="30" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(1) translate(-60 -109)">
+     <g class="m-all">
+      <path d="M32 70q-10 24 4 34l12-14zM88 70q10 24-4 34l-12-14z" fill="#2f6fed" opacity=".9"/>
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mlmk7c)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      
+      
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><b>Herói</b><small>nível 15</small></div>
+      <div class="stage"><span class="uni happy" style="width:116px;--d:1.5s"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mm1cvj" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="mm1cvjc"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="30" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(1) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mm1cvj)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M42 32l6-14 12 10 12-10 6 14z" fill="#ffd43b" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="24" r="3" fill="#e64980"/>
+      
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><b>Lenda</b><small>nível 20</small></div>
+    </div>
+    <div class="closet reveal" aria-label="Algumas roupas do Uni">
+      <div class="closet-row">
+        <div class="cl"><span class="uni happy"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mpdsv6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="mpdsv6c"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mpdsv6)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#2f6fed" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#2f6fed"/>
+      <g class="m-out m-out-hat"><ellipse cx="60" cy="40" rx="35" ry="6" fill="#5f3dc4"/><path d="M40 40C48 26 54 10 66 2C66 12 72 24 80 40Z" fill="#7048e8"/><path d="M58 21l1.4000000000000001 3.5999999999999996 3.5999999999999996 1.4000000000000001-3.5999999999999996 1.4000000000000001-1.4000000000000001 3.5999999999999996-1.4000000000000001-3.5999999999999996-3.5999999999999996-1.4000000000000001 3.5999999999999996-1.4000000000000001z" fill="#ffd43b"/><path d="M70 30.5l0.9800000000000001 2.52 2.52 0.9800000000000001-2.52 0.9800000000000001-0.9800000000000001 2.52-0.9800000000000001-2.52-2.52-0.9800000000000001 2.52-0.9800000000000001z" fill="#fff3bf"/><path d="M54 14a5 5 0 1 0 5 6a4 4 0 1 1-5-6z" fill="#ffd43b"/></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><small>Chapéu de mago</small></div>
+        <div class="cl"><span class="uni happy"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="m6qe73" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="m6qe73c"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    <g class="m-out m-out-bg"><defs><clipPath id="m6qe73b"><circle cx="60" cy="62" r="57"/></clipPath></defs><g clip-path="url(#m6qe73b)"><rect width="120" height="120" fill="#c5f6fa"/><circle cx="92" cy="28" r="11" fill="#ffd43b"/><path d="M0 76Q30 70 60 76T120 76V120H0Z" fill="#3bc9db"/><path d="M0 84Q30 78 60 84T120 84" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><path d="M0 98Q60 88 120 98V120H0Z" fill="#ffe8a1"/></g><circle cx="60" cy="62" r="57" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g>
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#m6qe73)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#2f6fed" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#2f6fed"/>
+      <g class="m-out m-out-neck"><circle cx="36.0" cy="86.0" r="4.6" fill="#f06595"/><circle cx="40.8" cy="89.1" r="4.6" fill="#ffd43b"/><circle cx="45.6" cy="91.9" r="4.6" fill="#ff922b"/><circle cx="50.4" cy="94.1" r="4.6" fill="#cc5de8"/><circle cx="55.2" cy="95.5" r="4.6" fill="#f06595"/><circle cx="60.0" cy="96.0" r="4.6" fill="#ffd43b"/><circle cx="64.8" cy="95.5" r="4.6" fill="#ff922b"/><circle cx="69.6" cy="94.1" r="4.6" fill="#cc5de8"/><circle cx="74.4" cy="91.9" r="4.6" fill="#f06595"/><circle cx="79.2" cy="89.1" r="4.6" fill="#ffd43b"/><circle cx="84.0" cy="86.0" r="4.6" fill="#ff922b"/></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><small>Colar havaiano</small></div>
+        <div class="cl"><span class="uni happy"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mao578" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="mao578c"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mao578)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#2f6fed" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#2f6fed"/>
+      <g class="m-out m-out-hand"><g transform="rotate(-35 100 88)"><rect x="98" y="52" width="4" height="30" fill="#5c3a1a"/><rect x="96.5" y="48" width="7" height="7" rx="1.5" fill="#343a40"/><circle cx="100" cy="86" r="8.5" fill="#e8590c"/><circle cx="100" cy="97" r="10.5" fill="#e8590c"/><circle cx="100" cy="91" r="3.2" fill="#5c3a1a"/></g></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><small>Violão</small></div>
+        <div class="cl"><span class="uni happy"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mhtfav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="mhtfavc"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mhtfav)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      <g class="m-out m-out-body"><g clip-path="url(#mhtfavc)"><path d="M10 80Q60 71 110 80V120H10Z" fill="#212529"/><path d="M50 78L60 108L70 78Z" fill="#fff"/><path d="M50 78L58 100L46 92ZM70 78L62 100L74 92Z" fill="#343a40"/><circle cx="60" cy="92" r="1.4" fill="#212529"/><circle cx="60" cy="99" r="1.4" fill="#212529"/><path d="M60 84L54 80V88ZM60 84L66 80V88Z" fill="#212529"/></g></g>
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#2f6fed" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#2f6fed"/>
+      
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><small>Smoking</small></div>
+        <div class="cl"><span class="uni happy"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="m5hehr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="m5hehrc"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#m5hehr)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#2f6fed" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#2f6fed"/>
+      <g class="m-out m-out-face"><path fill-rule="evenodd" d="M30 58Q60 44 90 58L88 69Q60 61 32 69ZM41 61a8 6.5 0 1 0 16 0a8 6.5 0 1 0-16 0ZM63 61a8 6.5 0 1 0 16 0a8 6.5 0 1 0-16 0Z" fill="#e03131"/><path d="M31 61L16 56L20 70Z" fill="#c92a2a"/></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><small>Máscara de herói</small></div>
+        <div class="cl"><span class="uni happy"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="my2z45" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="my2z45c"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    <g class="m-out m-out-bg"><defs><clipPath id="my2z45b"><circle cx="60" cy="62" r="57"/></clipPath></defs><g clip-path="url(#my2z45b)"><rect width="120" height="120" fill="#1a1040"/><ellipse cx="80" cy="30" rx="30" ry="12" fill="#7b2cbf" opacity=".4" transform="rotate(-20 80 30)"/><circle cx="24" cy="30" r="9" fill="#ff922b"/><ellipse cx="24" cy="30" rx="15" ry="4" fill="none" stroke="#ffd8a8" stroke-width="2" transform="rotate(-15 24 30)"/><circle cx="100" cy="88" r="6" fill="#4dabf7"/><path d="M50 12l0.56 1.44 1.44 0.56-1.44 0.56-0.56 1.44-0.56-1.44-1.44-0.56 1.44-0.56z" fill="#fff"/><path d="M104 50l0.56 1.44 1.44 0.56-1.44 0.56-0.56 1.44-0.56-1.44-1.44-0.56 1.44-0.56z" fill="#fff"/><path d="M14 67.6l0.672 1.728 1.728 0.672-1.728 0.672-0.672 1.728-0.672-1.728-1.728-0.672 1.728-0.672z" fill="#fff"/><path d="M86 106.2l0.5040000000000001 1.296 1.296 0.5040000000000001-1.296 0.5040000000000001-0.5040000000000001 1.296-0.5040000000000001-1.296-1.296-0.5040000000000001 1.296-0.5040000000000001z" fill="#fff"/><path d="M36 98l0.56 1.44 1.44 0.56-1.44 0.56-0.56 1.44-0.56-1.44-1.44-0.56 1.44-0.56z" fill="#fff"/></g><circle cx="60" cy="62" r="57" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g>
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#my2z45)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#2f6fed" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#2f6fed"/>
+      
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><small>Espaço</small></div>
+        <div class="cl"><span class="uni happy"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mld6ml" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="mld6mlc"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mld6ml)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#2f6fed" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#2f6fed"/>
+      <g class="m-out m-out-hat"><circle cx="46" cy="20" r="10" fill="#fff" stroke="#dee2e6" stroke-width="2"/><circle cx="74" cy="20" r="10" fill="#fff" stroke="#dee2e6" stroke-width="2"/><circle cx="60" cy="14" r="12" fill="#fff" stroke="#dee2e6" stroke-width="2"/><rect x="43" y="20" width="34" height="10" fill="#fff"/><rect x="42" y="28" width="36" height="14" rx="3" fill="#fff" stroke="#dee2e6" stroke-width="2"/></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><small>Chapéu de chef</small></div>
+        <div class="cl"><span class="uni happy"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mlamif" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="mlamifc"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mlamif)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      <g class="m-out m-out-body"><path d="M22 94Q60 84 98 94L104 104Q92 100 82 105Q72 100 60 105Q48 100 38 105Q28 100 16 104Z" fill="#faa2c1" stroke="#f783ac" stroke-width="1.5"/><path d="M26 92Q60 84 94 92" stroke="#f06595" stroke-width="3" fill="none"/></g>
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#2f6fed" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#2f6fed"/>
+      
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><small>Saia de bailarina</small></div>
+        <div class="cl"><span class="uni happy"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="m1bxag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="m1bxagc"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#m1bxag)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#2f6fed" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#2f6fed"/>
+      <g class="m-out m-out-hand"><path d="M100 48V95Q100 100 95 99" stroke="#343a40" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M80 50Q100 24 120 50Q115 45 110 50Q105 45 100 50Q95 45 90 50Q85 45 80 50Z" fill="#7048e8"/><path d="M100 30Q94 38 90 50M100 30Q106 38 110 50" stroke="#5f3dc4" stroke-width="1.2" fill="none"/></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><small>Guarda-chuva</small></div>
+        <div class="cl"><span class="uni happy"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mhpkc4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="mhpkc4c"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mhpkc4)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#2f6fed" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#2f6fed"/>
+      <g class="m-out m-out-hat"><path d="M36 42Q40 10 70 12Q90 16 96 34L86 32Q76 24 70 27L84 42Z" fill="#e03131"/><rect x="32" y="38" width="56" height="10" rx="5" fill="#fff"/><circle cx="96" cy="35" r="6" fill="#fff"/></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><small>Gorro de Natal</small></div>
+        <div class="cl"><span class="uni happy"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mfnhsv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="mfnhsvc"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mfnhsv)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      <g class="m-out m-out-body"><g clip-path="url(#mfnhsvc)"><path d="M10 78Q60 69 110 78V120H10Z" fill="#e0a800"/><path d="M10 90Q60 82 110 90M10 100Q60 92 110 100" stroke="#b7791f" stroke-width="2" fill="none"/><path d="M48 78L60 104L72 78" fill="#ffd43b" stroke="#b7791f" stroke-width="1.5"/><path d="M60 84l1.12 2.88 2.88 1.12-2.88 1.12-1.12 2.88-1.12-2.88-2.88-1.12 2.88-1.12z" fill="#fff9db"/><path d="M30 84L44 112" stroke="#fff" stroke-width="3" opacity=".35"/></g></g>
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#2f6fed" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#2f6fed"/>
+      
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span><small>Armadura dourada</small></div>
+      </div>
+    </div>
+    <p class="closet-note reveal">Mais de 60 roupas, acessórios e fundos. Cada um libera num nível ou numa conquista.</p>
+  </div>
+</section>
+
+<!-- ================= Por que ================= -->
+<section class="sec alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="--c:var(--blue)">Por que o Unify</span>
+      <h2>Feito para usar todo dia</h2>
+    </div>
+    <div class="whys">
+      <div class="why reveal" style="--c:var(--green)"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v7h14v-7M12 8v12M12 8c-2-4-6-4-6-1.5S12 8 12 8zm0 0c2-4 6-4 6-1.5S12 8 12 8z"/></svg></span><h3>Grátis de verdade</h3><p>Sem anúncio, sem plano pago e sem função trancada. Tudo liberado para todo mundo.</p></div>
+      <div class="why reveal" style="--c:var(--orange);--rd:.06s"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Leve e rápido</h3><p>Instalador com menos de 2 MB. Usa o navegador que já vem no sistema, então roda bem até em PC simples.</p></div>
+      <div class="why reveal" style="--c:var(--blue);--rd:.12s"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg></span><h3>PC e celular juntos</h3><p>Entre com a mesma conta e tudo sincroniza. Sem internet, o app segue funcionando e envia depois.</p></div>
+      <div class="why reveal" style="--c:var(--purple);--rd:.18s"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Seus dados são seus</h3><p>Sem rastreador e sem venda de dados. Conta é opcional, tem verificação em duas etapas e o chat é cifrado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Download ================= -->
+<section class="sec" id="download">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Download</span>
+      <h2>Baixe e comece agora</h2>
+      <p>Instale no computador, no celular ou nos dois. É grátis.</p>
+    </div>
+    <div class="dls">
+      <article class="dl-card reveal" style="--c:var(--dl)">
+        <div class="dl-head">
+          <span class="os"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.4-1v7H3zM11.4 4.4 21 3v8.6h-9.6zM3 12.4h7.4v7.1L3 18.4zM11.4 12.4H21V21l-9.6-1.3z"/></svg></span>
+          <div><h3>Windows</h3><p>Versão <span class="ver" data-v="win">…</span></p></div>
+        </div>
+        <dl class="specs"><dt>Sistema</dt><dd>Windows 10 ou 11</dd><dt>Tamanho</dt><dd>menos de 2 MB</dd><dt>Atualiza</dt><dd>sozinho, o app avisa</dd></dl>
+        <ol class="steps"><li>Baixe e abra o instalador.</li><li>Escolha a pasta ou o disco e instale.</li><li>Se o Windows avisar, toque em "Mais informações" e "Executar assim mesmo".</li></ol>
+        <a class="btn lg win" href="https://github.com/dudu151/unify-update/releases/latest/download/Unify-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Baixar para Windows</a>
+      </article>
+      <article class="dl-card reveal" style="--c:var(--green);--rd:.08s">
+        <div class="dl-head">
+          <span class="os"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="--hole:#16243a"><path d="M7.6 6.2 6.3 4.1M16.4 6.2l1.3-2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4.5 13.2a7.5 7.5 0 0 1 15 0z"/><circle cx="9" cy="10.4" r="1.05" fill="var(--hole)"/><circle cx="15" cy="10.4" r="1.05" fill="var(--hole)"/><rect x="4.5" y="14.2" width="15" height="7" rx="2"/></svg></span>
+          <div><h3>Android <span class="tag">BETA</span></h3><p>Versão <span class="ver" data-v="android">…</span></p></div>
+        </div>
+        <dl class="specs"><dt>Sistema</dt><dd>Android 7.0 ou mais novo</dd><dt>Tamanho</dt><dd>menos de 1 MB</dd><dt>Atualiza</dt><dd>o app avisa quando sai versão nova</dd></dl>
+        <ol class="steps"><li>Baixe o arquivo Unify.apk no celular.</li><li>Abra o arquivo. Se pedir, permita instalar apps desta fonte.</li><li>Toque em Instalar e abra o Unify.</li></ol>
+        <a class="btn lg and" href="Unify.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Baixar para Android</a>
+      </article>
+    </div>
+    <div class="sync reveal">
+      <span class="uni happy wave"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mv1t5i" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="mv1t5ic"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="28.2" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.94) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mv1t5i)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M30 46q30-12 60 0" stroke="#2f6fed" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M88 46l10 8-4-12" fill="#2f6fed"/>
+      <g class="m-out m-out-neck"><path d="M50 80L57 94M70 80L63 94" stroke="#1c7ed6" stroke-width="5"/><circle cx="60" cy="98" r="8" fill="#ffd43b" stroke="#e0a800" stroke-width="2"/></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span>
+      <p><b>Usa no PC e no celular?</b> Crie uma conta grátis no app e entre com ela nos dois aparelhos. Seus dados ficam iguais nos dois, sozinhos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Sobre ================= -->
+<section class="sec alt" id="sobre">
+  <div class="wrap about">
+    <div class="reveal">
+      <span class="eyebrow" style="--c:var(--orange)">Sobre</span>
+      <h2>Um app para trocar dez</h2>
+      <p>Muita gente tem um app para os gastos, outro para a água, outro para o treino, outro para estudar e mais um para a Bíblia. Cada um pede cadastro, mostra anúncio ou cobra assinatura.</p>
+      <p>O <b>Unify</b> junta tudo isso em um app só, <b>de graça</b>. Feito no Brasil, em português, por um desenvolvedor independente.</p>
+      <p>A ideia é simples: cuidar do dinheiro, do corpo, do tempo, dos estudos e da fé no mesmo lugar, com um mascote que te lembra de voltar todo dia.</p>
+    </div>
+    <div class="about-art reveal"><span class="uni happy wave"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mp0z8b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="mp0z8bc"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    <g class="m-out m-out-bg"><defs><clipPath id="mp0z8bb"><circle cx="60" cy="62" r="57"/></clipPath></defs><g clip-path="url(#mp0z8bb)"><rect width="120" height="120" fill="#ffe8a1"/><g fill="#ffd43b"><path d="M60 62L149.5 52.6L149.5 71.4Z"/><path d="M60 62L142.2 98.6L132.8 114.9Z"/><path d="M60 62L112.9 134.8L96.6 144.2Z"/><path d="M60 62L69.4 151.5L50.6 151.5Z"/><path d="M60 62L23.4 144.2L7.1 134.8Z"/><path d="M60 62L-12.8 114.9L-22.2 98.6Z"/><path d="M60 62L-29.5 71.4L-29.5 52.6Z"/><path d="M60 62L-22.2 25.4L-12.8 9.1Z"/><path d="M60 62L7.1 -10.8L23.4 -20.2Z"/><path d="M60 62L50.6 -27.5L69.4 -27.5Z"/><path d="M60 62L96.6 -20.2L112.9 -10.8Z"/><path d="M60 62L132.8 9.1L142.2 25.4Z"/></g></g><circle cx="60" cy="62" r="57" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g>
+    <ellipse class="m-shadow" cx="60" cy="111" rx="30" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(1) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mp0z8b)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      <path d="M42 32l6-14 12 10 12-10 6 14z" fill="#ffd43b" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="24" r="3" fill="#e64980"/>
+      
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span></div>
+  </div>
+</section>
+
+<!-- ================= Perguntas ================= -->
+<section class="sec" id="perguntas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" style="--c:var(--blue)">Perguntas</span>
+      <h2>Dúvidas comuns</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>É grátis mesmo?</summary><div><p>Sim. Não tem anúncio, plano pago nem função trancada.</p></div></details>
+      <details class="reveal"><summary>Preciso criar conta?</summary><div><p>Não. Sem conta, tudo fica guardado só no seu aparelho. A conta serve para sincronizar entre PC e celular, guardar uma cópia na nuvem e usar amigos, chat e ranking.</p></div></details>
+      <details class="reveal"><summary>Como junto o PC e o celular?</summary><div><p>Instale nos dois e entre com a mesma conta. O que você registra num aparece no outro.</p></div></details>
+      <details class="reveal"><summary>O Windows disse "O Windows protegeu o computador". É seguro?</summary><div><p>Esse aviso aparece com programas novos que ainda não têm assinatura digital paga. Toque em "Mais informações" e depois em "Executar assim mesmo".</p></div></details>
+      <details class="reveal"><summary>O Android não deixa instalar. O que faço?</summary><div><p>O Unify não está na Play Store, então o Android pede permissão para instalar apps de fora. Quando ele perguntar, permita para o navegador ou para o gerenciador de arquivos, e toque em Instalar de novo.</p></div></details>
+      <details class="reveal"><summary>Como atualizo?</summary><div><p>O próprio app avisa quando sai versão nova. No Windows, é só tocar em Atualizar. No Android, toque em Baixar e instale por cima: seus dados continuam.</p></div></details>
+      <details class="reveal"><summary>Funciona sem internet?</summary><div><p>Sim. Tudo funciona sem internet. Quando a conexão volta, o app sincroniza sozinho.</p></div></details>
+      <details class="reveal"><summary>E os meus dados?</summary><div><p>Sem conta, nada sai do seu aparelho. Com conta, seus dados ficam numa área da nuvem que só a sua conta acessa. Não vendemos dados e não usamos rastreadores. Detalhes na <a href="privacidade.html">Política de privacidade</a>.</p></div></details>
+      <details class="reveal"><summary>Achei um erro ou tenho uma ideia</summary><div><p>Conte para a gente abrindo um pedido no <a href="https://github.com/dudu151/unify-update/issues" rel="noopener">GitHub do Unify</a>.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="final reveal">
+      <span class="uni happy wave"><svg class="mascot-svg " viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mgtgkz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5a"/><stop offset="1" stop-color="#2f6fed"/></linearGradient>
+      <clipPath id="mgtgkzc"><path d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z"/></clipPath></defs>
+    
+    <ellipse class="m-shadow" cx="60" cy="111" rx="26.1" ry="5.5" fill="#000" opacity=".14"/>
+    <g transform="translate(60 109) scale(0.87) translate(-60 -109)">
+     <g class="m-all">
+      
+      <g class="m-ear m-ear-l"><path d="M36 46Q26 22 34 16Q46 22 50 36Z" fill="#1f7a5a"/><path d="M38 40Q33 26 36 22Q43 27 45 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-ear m-ear-r"><path d="M84 46Q94 22 86 16Q74 22 70 36Z" fill="#2f6fed"/><path d="M82 40Q87 26 84 22Q77 27 75 35Z" fill="#ff8fab" opacity=".55"/></g>
+      <g class="m-arm m-arm-l"><ellipse cx="27" cy="82" rx="7" ry="11" transform="rotate(25 27 82)" fill="#1f7a5a"/></g>
+      <g class="m-arm m-arm-r"><ellipse cx="93" cy="82" rx="7" ry="11" transform="rotate(-25 93 82)" fill="#2f6fed"/></g>
+      <ellipse cx="44" cy="107" rx="10" ry="5.5" fill="#1f7a5a"/><ellipse cx="76" cy="107" rx="10" ry="5.5" fill="#2f6fed"/>
+      <path class="m-body" d="M60 30c-24 0-35 20-35 44 0 22 14 35 35 35s35-13 35-35c0-24-11-44-35-44z" fill="url(#mgtgkz)" stroke="#000" stroke-opacity=".1" stroke-width="1.5"/>
+      
+      
+      <ellipse cx="60" cy="92" rx="17" ry="13" fill="#fff" opacity=".28"/>
+      <ellipse cx="46" cy="42" rx="9" ry="5" fill="#fff" opacity=".35" transform="rotate(-28 46 42)"/>
+      <g class="m-face">
+        <g class="m-eyes"><g class="m-eye" style="transform-origin:49px 60px"><ellipse cx="49" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="49" cy="61" r="5" fill="#1d2433"/><circle cx="51" cy="58.6" r="2" fill="#fff"/><circle cx="47.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g><g class="m-eye" style="transform-origin:71px 60px"><ellipse cx="71" cy="60" rx="8.5" ry="9.5" fill="#fff"/><g class="m-pupil"><circle cx="71" cy="61" r="5" fill="#1d2433"/><circle cx="73" cy="58.6" r="2" fill="#fff"/><circle cx="69.2" cy="63.4" r=".9" fill="#fff" opacity=".8"/></g></g></g>
+        <g class="m-eyes-happy" fill="none" stroke="#1d2433" stroke-width="3.2" stroke-linecap="round"><path d="M42 62q7-9 14 0M64 62q7-9 14 0"/></g>
+        <g class="m-eyes-dizzy" fill="none" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"><path d="M49 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0M71 60m-1 0a1 1 0 1 1 2 0a3 3 0 1 1-6 0a5 5 0 1 1 10 0"/></g>
+        <ellipse class="m-cheek" cx="39" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/><ellipse class="m-cheek" cx="81" cy="72" rx="5.5" ry="3.2" fill="#ff6b8b" opacity="0.6"/>
+        <path class="m-mouth" d="M51 75q9 9 18 0" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="m-mouth-open"><path d="M51 74q9 13 18 0z" fill="#c2255c" stroke="#1d2433" stroke-width="2.6" stroke-linejoin="round"/><path d="M55 80q5 3 10 0" fill="#ff8fab"/></g>
+      </g>
+      
+      <g class="m-out m-out-hat"><path d="M46 34L60 2L74 34Z" fill="#7048e8"/><path d="M50 25L67 18M54 33L71 26" stroke="#ffd43b" stroke-width="3"/><circle cx="60" cy="3" r="5" fill="#ffd43b"/></g>
+     </g>
+    </g>
+    <g class="m-zz" fill="#868e96" font-weight="800"><text x="96" y="34" font-size="13">z</text><text x="104" y="22" font-size="9">z</text></g>
+  </svg></span>
+      <h2>Pronto para juntar tudo?</h2>
+      <p>Baixe o Unify, faça a primeira missão e veja o Uni sair do ovo.</p>
+      <div class="cta">
+        <a class="btn lg win" href="https://github.com/dudu151/unify-update/releases/latest/download/Unify-Setup.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.4-1v7H3zM11.4 4.4 21 3v8.6h-9.6zM3 12.4h7.4v7.1L3 18.4zM11.4 12.4H21V21l-9.6-1.3z"/></svg>Windows</a>
+        <a class="btn lg and" href="Unify.apk" download><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="--hole:#e9fbf2"><path d="M7.6 6.2 6.3 4.1M16.4 6.2l1.3-2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4.5 13.2a7.5 7.5 0 0 1 15 0z"/><circle cx="9" cy="10.4" r="1.05" fill="var(--hole)"/><circle cx="15" cy="10.4" r="1.05" fill="var(--hole)"/><rect x="4.5" y="14.2" width="15" height="7" rx="2"/></svg>Android</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#inicio"><img src="icon.svg" alt="" width="34" height="34">Unify</a>
+      <p>Finanças, saúde, rotina, estudo, religião e amigos em um só app. Grátis e sem anúncios.</p>
+    </div>
+    <div><h4>App</h4><ul><li><a href="#recursos">Recursos</a></li><li><a href="#uni">O Uni</a></li><li><a href="#download">Download</a></li></ul></div>
+    <div><h4>Ajuda</h4><ul><li><a href="#perguntas">Perguntas</a></li><li><a href="https://github.com/dudu151/unify-update/issues" rel="noopener">Contato</a></li><li><a href="#sobre">Sobre</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="privacidade.html">Privacidade</a></li><li><a href="termos.html">Termos de uso</a></li></ul></div>
+    <div class="copy"><span>© <span data-year>2026</span> Unify. Feito no Brasil.</span><span>Windows <span data-v="win">…</span> · Android <span data-v="android">…</span></span></div>
+  </div>
+</footer>
 </body>
 </html>
