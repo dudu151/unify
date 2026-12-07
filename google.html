@@ -45,7 +45,7 @@
 // O app Unify (Windows ou Android) abre esta página com ?s=<sessão>#k=<chave>. A chave fica só depois do # (não vai para servidor nenhum).
 // Aqui a pessoa entra com o Google; o token vai cifrado com a chave para handoff/<sessão>, o app pega e entra sozinho.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { initializeAuth, inMemoryPersistence, browserPopupRedirectResolver, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { initializeAuth, inMemoryPersistence, browserPopupRedirectResolver, GoogleAuthProvider, signInWithPopup, getRedirectResult, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const $ = (id) => document.getElementById(id);
@@ -75,6 +75,8 @@ if (!/^[0-9a-f]{32}$/.test(s) || k.length < 40) {
   const auth = initializeAuth(app, { persistence: inMemoryPersistence, popupRedirectResolver: browserPopupRedirectResolver });
   auth.languageCode = "pt-BR";
   const db = getFirestore(app);
+  // Já prepara a janela do Google ao abrir: no celular, se ela demora a carregar depois do toque, o Chrome bloqueia o pop-up.
+  getRedirectResult(auth).catch(() => {});
   const b64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
   const raw = Uint8Array.from(atob(k.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
   const go = $("go");
