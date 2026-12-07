@@ -14,6 +14,9 @@
   .g:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.32)}
   .g:disabled{opacity:.6;cursor:default;transform:none}
   .ok{color:#22c55e;font-weight:700}
+  .back{display:inline-block;margin-top:18px;padding:12px 22px;border-radius:12px;background:#22c55e;color:#fff;font:700 16px system-ui,Segoe UI,sans-serif;text-decoration:none}
+  .code{margin-top:10px;font-size:12px;color:#6b7c99}
+  [hidden]{display:none!important}
   .bad{color:#f87171}
   .logo{animation:pop .7s cubic-bezier(.34,1.56,.64,1) both}
   .check{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .2s ease forwards}
@@ -35,9 +38,11 @@
     <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
     Continuar com Google
   </button>
+  <br><a class="back" id="back" hidden>Voltar para o Unify</a>
+  <p class="code" id="code"></p>
 </div>
 <script type="module">
-// O app Unify (Windows) abre esta página com ?s=<sessão>#k=<chave>. A chave fica só depois do # (não vai para servidor nenhum).
+// O app Unify (Windows ou Android) abre esta página com ?s=<sessão>#k=<chave>. A chave fica só depois do # (não vai para servidor nenhum).
 // Aqui a pessoa entra com o Google; o token vai cifrado com a chave para handoff/<sessão>, o app pega e entra sozinho.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { initializeAuth, inMemoryPersistence, browserPopupRedirectResolver, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -45,12 +50,19 @@ import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/13
 
 const $ = (id) => document.getElementById(id);
 const say = (title, msg, cls = "") => { $("t").textContent = title; $("m").textContent = msg; $("m").className = cls; };
-const s = new URLSearchParams(location.search).get("s") || "";
-const k = new URLSearchParams(location.hash.slice(1)).get("k") || "";
+// No celular o Chrome pode recarregar esta aba enquanto o Google abre em outra: guarda a sessão só nesta aba.
+let s = new URLSearchParams(location.search).get("s") || "";
+let k = new URLSearchParams(location.hash.slice(1)).get("k") || "";
+try {
+  if (s && k) sessionStorage.setItem("unify-g", JSON.stringify({ s, k }));
+  else ({ s = "", k = "" } = JSON.parse(sessionStorage.getItem("unify-g") || "{}"));
+} catch {}
 history.replaceState(null, "", location.pathname); // tira a sessão e a chave da barra de endereço
+const android = /Android/i.test(navigator.userAgent);
+const code = (e) => { $("code").textContent = e?.code ? "Código: " + e.code : e?.message ? "Detalhe: " + String(e.message).slice(0, 120) : ""; };
 
 if (!/^[0-9a-f]{32}$/.test(s) || k.length < 40) {
-  say("Abra pelo app", "Esta página é aberta pelo botão Entrar com Google do Unify no Windows.");
+  say("Abra pelo app", "Esta página é aberta pelo botão Entrar com Google do app Unify (Windows ou Android).");
 } else {
   const app = initializeApp({
     apiKey: "AIzaSyAAiajj4kNPKTCzGilf1sGr27ozmjEhk34",
@@ -69,6 +81,7 @@ if (!/^[0-9a-f]{32}$/.test(s) || k.length < 40) {
   go.hidden = false;
   go.onclick = async () => {
     go.disabled = true;
+    $("code").textContent = "";
     let cred = null;
     try {
       const provider = new GoogleAuthProvider();
@@ -80,6 +93,8 @@ if (!/^[0-9a-f]{32}$/.test(s) || k.length < 40) {
       if (!cred) {
         go.disabled = false;
         if (e?.code === "auth/popup-closed-by-user" || e?.code === "auth/cancelled-popup-request") return;
+        code(e);
+        if (e?.code === "auth/popup-blocked") return say("Libere a janela do Google", "O navegador bloqueou a janela de login. Toque de novo no botão (ou permita pop-ups para este site).", "bad");
         return say("Não deu certo", e?.code === "auth/unauthorized-domain" ? "Este site ainda não foi liberado no login do Unify." : "Tente de novo. Se continuar, feche esta aba e clique de novo em Entrar com Google no app.", "bad");
       }
     }
@@ -89,12 +104,18 @@ if (!/^[0-9a-f]{32}$/.test(s) || k.length < 40) {
       const c = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify({ id: cred.idToken || null, at: cred.accessToken || null })));
       await setDoc(doc(db, "handoff", s), { c: b64(c), iv: b64(iv), t: Date.now() });
       await signOut(auth).catch(() => {});
+      try { sessionStorage.removeItem("unify-g"); } catch {}
       go.hidden = true;
       $("t").innerHTML = `<svg width="28" height="28" viewBox="0 0 24 24" style="vertical-align:-6px;margin-right:6px"><circle cx="12" cy="12" r="11" fill="#22c55e"/><path class="check" d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pronto!`;
       $("m").textContent = "Pode voltar para o Unify: ele entra sozinho. Já pode fechar esta aba.";
       $("m").className = "ok";
+      if (android) { // botão que abre o app de volta (o celular não volta sozinho)
+        $("back").href = "intent:#Intent;package=app.unify.android;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
+        $("back").hidden = false;
+      }
     } catch (e) {
       go.disabled = false;
+      code(e);
       say("Não deu certo", "Não consegui avisar o app. Tente de novo.", "bad");
     }
   };
