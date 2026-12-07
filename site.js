@@ -1,12 +1,16 @@
-// Site do Unify: versões na hora (manifest.json e android.json), menu do celular, topo e animação ao rolar.
+// Site do Unify: versão na hora (a mais nova de manifest.json e android.json), menu do celular, topo e animação ao rolar.
 document.documentElement.classList.add("js");
 (() => {
 
 const setAll = (sel, txt) => document.querySelectorAll(sel).forEach((el) => (el.textContent = txt));
 const clean = (v) => String(v || "").replace(/[^0-9.]/g, "") || "?";
 const get = (f) => fetch(f + "?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
-get("manifest.json").then((m) => setAll("[data-v=win]", clean(m.version))).catch(() => setAll("[data-v=win]", "mais nova"));
-get("android.json").then((m) => setAll("[data-v=android]", clean(m.version))).catch(() => setAll("[data-v=android]", "mais nova"));
+// Uma versão só para Windows e Android: a mais nova das duas.
+const newer = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+Promise.allSettled([get("manifest.json"), get("android.json")]).then((r) => {
+  const vs = r.filter((x) => x.status === "fulfilled").map((x) => clean(x.value?.version)).filter((v) => v !== "?");
+  setAll("[data-v]", vs.length ? vs.reduce((a, b) => (newer(b, a) ? b : a)) : "mais nova");
+});
 
 setAll("[data-year]", String(new Date().getFullYear()));
 
