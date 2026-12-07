@@ -92,6 +92,9 @@ if (!/^[0-9a-f]{32}$/.test(s) || k.length < 40) {
     } catch (e) {
       // Conta com duas etapas (ou e-mail já usado com senha): o app termina o login e pede o que faltar.
       cred = GoogleAuthProvider.credentialFromError(e);
+      // Duas etapas: o erro traz o token do Google em _serverResponse (credentialFromError não acha lá).
+      const r = e?.customData?._serverResponse;
+      if (!cred && (r?.oauthIdToken || r?.oauthAccessToken)) cred = GoogleAuthProvider.credential(r.oauthIdToken || null, r.oauthAccessToken || null);
       if (!cred) {
         go.disabled = false;
         if (e?.code === "auth/popup-closed-by-user" || e?.code === "auth/cancelled-popup-request") return;
