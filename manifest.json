@@ -1,8 +1,8 @@
 {
   "applicationId": "app.unify.desktop",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "resourcesURL": "https://dudu151.github.io/unify/resources.neu",
   "data": {
-    "sha256": "a73273efae35bd8658e74e94af090409637efb15feccd8e6b4991ded2861e519"
+    "sha256": "476c54477a4a1bab20d1dd09f8b75b3d18a65aaa380dd5d69d82f3d22bcbcc5d"
   }
 }
