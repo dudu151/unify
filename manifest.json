@@ -1,9 +1,9 @@
 {
   "applicationId": "app.unify.desktop",
-  "version": "1.0.28",
+  "version": "1.0.29",
   "resourcesURL": "https://dudu151.github.io/unify/resources.neu",
   "data": {
-    "sha256": "836ce9c28b64dc8b6cb2ce1a8c3d52e2773751f65041cf0dc5adc9fbd07fc17a"
+    "sha256": "bb35c1d192445dd53681cba0c4fa08e9e206f80565a28f84cf732a01c0ef79df"
   },
-  "sig": "zXo3BLs/MczH8HyjV7leOTQpm+cb1eOBXHGQ+r6mn817L8OaY5/GF47rrG7yNAVRGgb1vrnchPUQ6ucjwkv3VQ=="
+  "sig": "47gMwr6dxKgtSuubv5uvyOetY1Vgg1de2YexccKYiHmJ2zWP/vtm3ZGyihsTy9OqyHpGlFKL+fxN/Xkx6mstVw=="
 }
