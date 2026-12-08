@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tcnGK6s+1Hoyae2ULhDZgDm3/XzXpVpIUE+q8HG04Os=' https://www.gstatic.com/firebasejs/13.4.0/ https://apis.google.com; connect-src https://*.googleapis.com https://www.gstatic.com; frame-src https://unify-e0dc8.firebaseapp.com https://accounts.google.com https://apis.google.com; style-src 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://www.gstatic.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oRVV5gifNlXfDoxjSr2nzY6aKq+dQ1MZ59l71xd0t08=' https://www.gstatic.com/firebasejs/13.4.0/ https://apis.google.com; connect-src https://*.googleapis.com https://www.gstatic.com; frame-src https://unify-e0dc8.firebaseapp.com https://accounts.google.com https://apis.google.com; style-src 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://www.gstatic.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Unify · entrar com Google</title>
@@ -19,6 +19,8 @@
   .code{margin-top:10px;font-size:12px;color:#6b7c99}
   [hidden]{display:none!important}
   .bad{color:#f87171}
+  .warn{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:#2a1d10;color:#fbbf24;font-size:14px}
+  .pin{margin:18px auto 6px;padding:12px 18px;border-radius:14px;background:#fff;color:#0f1b33;font:800 34px/1.1 ui-monospace,Consolas,monospace;letter-spacing:4px;width:max-content;animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
   .logo{animation:pop .7s cubic-bezier(.34,1.56,.64,1) both}
   .check{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .2s ease forwards}
   @keyframes pop{from{transform:scale(.6);opacity:0}}
@@ -35,6 +37,8 @@
   </svg>
   <h1 id="t">Entrar no Unify com Google</h1>
   <p id="m">Clique no botão e escolha sua conta do Google.</p>
+  <p class="warn" id="w">Só continue se <b>você</b> acabou de tocar em Entrar com Google (ou Ligar o Google Drive) no app Unify. Se alguém te mandou este link, feche esta aba.</p>
+  <div class="pin" id="pin" hidden></div>
   <button class="g" id="go" hidden>
     <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
     Continuar com Google
@@ -68,7 +72,7 @@ history.replaceState(null, "", location.pathname); // tira a sessão e a chave d
 const android = /Android/i.test(navigator.userAgent);
 const code = (e) => { $("code").textContent = e?.code ? "Código: " + e.code : e?.message ? "Detalhe: " + String(e.message).slice(0, 120) : ""; };
 
-if (!/^[0-9a-f]{32}$/.test(s) || k.length < 40) {
+if (!/^[0-9a-f]{32}$/.test(s) || !/^[A-Za-z0-9_-]{43}$/.test(k)) {
   say("Abra pelo app", "Esta página é aberta pelo botão Entrar com Google do app Unify (Windows ou Android).");
 } else {
   const app = initializeApp({
@@ -86,6 +90,17 @@ if (!/^[0-9a-f]{32}$/.test(s) || k.length < 40) {
   getRedirectResult(auth).catch(() => {});
   const b64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
   const raw = Uint8Array.from(atob(k.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+  // Código de conferência: 8 de 32 letras/números (sem I, O, 0, 1). O token vai cifrado com a chave do link E com
+  // este código, que só aparece nesta tela. Quem montou um link de golpe tem a chave, mas não o código.
+  const ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+  const newCode = () => [...crypto.getRandomValues(new Uint8Array(8))].map((b) => ABC[b & 31]).join("");
+  async function codeKey(code) {
+    const te = new TextEncoder();
+    const base = await crypto.subtle.importKey("raw", te.encode(code), "PBKDF2", false, ["deriveBits"]);
+    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: te.encode("unify-handoff:" + s), iterations: 200000 }, base, 256));
+    const mix = new Uint8Array(64); mix.set(raw); mix.set(bits, 32);
+    return crypto.subtle.importKey("raw", await crypto.subtle.digest("SHA-256", mix), "AES-GCM", false, ["encrypt"]);
+  }
   const go = $("go");
   go.hidden = false;
   go.onclick = async () => {
@@ -107,6 +122,7 @@ if (!/^[0-9a-f]{32}$/.test(s) || k.length < 40) {
       // Duas etapas: o erro traz o token do Google em _serverResponse (credentialFromError não acha lá).
       const r = e?.customData?._serverResponse;
       if (!cred && (r?.oauthIdToken || r?.oauthAccessToken)) cred = GoogleAuthProvider.credential(r.oauthIdToken || null, r.oauthAccessToken || null);
+      ex = Number(r?.oauthExpireIn || e?.customData?._tokenResponse?.oauthExpireIn) || 0;
       if (!cred) {
         go.disabled = false;
         if (e?.code === "auth/popup-closed-by-user" || e?.code === "auth/cancelled-popup-request") return;
@@ -116,7 +132,8 @@ if (!/^[0-9a-f]{32}$/.test(s) || k.length < 40) {
       }
     }
     try {
-      const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt"]);
+      const pin = newCode();
+      const key = await codeKey(pin);
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const c = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(d ? { at: cred.accessToken || null, ex } : { id: cred.idToken || null, at: cred.accessToken || null })));
       await setDoc(doc(db, "handoff", s), { c: b64(c), iv: b64(iv), t: Date.now() });
@@ -124,8 +141,11 @@ if (!/^[0-9a-f]{32}$/.test(s) || k.length < 40) {
       try { sessionStorage.removeItem("unify-g"); } catch {}
       go.hidden = true;
       $("t").innerHTML = `<svg width="28" height="28" viewBox="0 0 24 24" style="vertical-align:-6px;margin-right:6px"><circle cx="12" cy="12" r="11" fill="#22c55e"/><path class="check" d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pronto!`;
-      $("m").textContent = d ? "Pode voltar para o Unify: ele envia e baixa os anexos sozinho. Já pode fechar esta aba." : "Pode voltar para o Unify: ele entra sozinho. Já pode fechar esta aba.";
+      $("pin").textContent = pin.slice(0, 4) + "-" + pin.slice(4);
+      $("pin").hidden = false;
+      $("m").textContent = "Volte para o app Unify e digite este código" + (d ? " para ligar o Google Drive." : " para entrar.");
       $("m").className = "ok";
+      $("w").textContent = "Não passe este código para ninguém, nem por mensagem ou ligação. Ele só serve no seu app.";
       if (android) { // botão que abre o app de volta (o celular não volta sozinho)
         $("back").href = "intent:#Intent;package=app.unify.android;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
         $("back").hidden = false;

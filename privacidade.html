@@ -93,6 +93,7 @@
     <tbody>
       <tr><td>Sem conta</td><td>Só no armazenamento do app no seu aparelho. Nada vai para servidor nenhum.</td></tr>
       <tr><td>Com conta</td><td>No aparelho e numa área privada da nuvem (Google Firebase), que as regras de acesso deixam só a sua conta ler e escrever. É assim que o PC e o celular sincronizam.</td></tr>
+      <tr><td>Anexos (fotos, PDFs, vídeos)</td><td>No aparelho. Se você ligar o Google Drive, também numa pasta "Unify" no <b>seu</b> Google Drive, para levar os anexos ao outro aparelho. O Unify só enxerga os arquivos que ele mesmo criou lá (permissão "drive.file") e nunca o resto do seu Drive. O acesso dura cerca de 1 hora e fica só na memória do app. Na nuvem do Unify fica só o nome, o tipo e o tamanho de cada anexo, e o e-mail da conta do Drive usada.</td></tr>
       <tr><td>Backup</td><td>Quando você toca em "Baixar todos os meus dados", o app cria um arquivo no lugar que você escolher. Esse arquivo fica com você.</td></tr>
     </tbody>
   </table>
@@ -102,7 +103,7 @@
   <p>Só quem também tem conta no Unify, e só isto:</p>
   <ul>
     <li>Seu <b>perfil público</b>: nome de usuário, ícone, nível, o seu Uni, status e progresso nos desafios.</li>
-    <li>Sua <b>pontuação no ranking</b>.</li>
+    <li>Sua <b>pontuação no ranking</b>, se "Aparecer no ranking" estiver marcado. Desmarcado, ela sai da nuvem.</li>
   </ul>
   <p>Seus registros de finanças, saúde, rotina, estudo e religião <b>nunca</b> aparecem para outras pessoas.</p>
   <p><b>Chat e listas compartilhadas</b> são cifrados de ponta a ponta: só quem envia e quem recebe conseguem ler. O servidor guarda apenas a mensagem cifrada, quem mandou, para quem e quando.</p>
@@ -112,6 +113,7 @@
     <thead><tr><th>Serviço</th><th>Para quê</th></tr></thead>
     <tbody>
       <tr><td>Google Firebase</td><td>Login (e-mail, Google e duas etapas) e banco de dados da nuvem, só se você criar conta.</td></tr>
+      <tr><td>Google Drive</td><td>Guarda os seus anexos na sua própria conta do Google, só se você ligar. Você vê e apaga esses arquivos pelo próprio Drive também.</td></tr>
       <tr><td>GitHub</td><td>Hospeda este site, os instaladores e as atualizações. Ao baixar ou procurar atualização, o GitHub recebe dados técnicos da conexão, como o endereço IP.</td></tr>
       <tr><td>cdnjs e jsDelivr</td><td>Entregam a ferramenta que lê PDF, só quando você importa uma fatura. O seu arquivo é lido no próprio aparelho e não é enviado.</td></tr>
       <tr><td>Voz do sistema</td><td>O comando de voz usa o reconhecimento de fala do Windows ou do Android, que pode processar o áudio nos servidores da Microsoft ou do Google. O microfone só liga quando você toca no botão.</td></tr>
@@ -133,13 +135,13 @@
   <p>Não vendemos, não alugamos e não compartilhamos seus dados com anunciantes. Não usamos seus dados para criar perfil de propaganda.</p>
 
   <h2 id="tempo">8. Por quanto tempo</h2>
-  <p>Os dados ficam enquanto você quiser. Em <b>Ajustes</b> você pode apagar tudo do aparelho e, com conta, usar <b>Apagar conta</b>. Isso apaga seus dados da nuvem, seu perfil público, o ranking, o seu nome de usuário, as mensagens que você enviou e o próprio login.</p>
+  <p>Os dados ficam enquanto você quiser. Em <b>Ajustes</b> você pode apagar tudo do aparelho e, com conta, usar <b>Apagar conta</b>. Isso apaga seus dados da nuvem, seu perfil público, o ranking, o seu nome de usuário, as mensagens que você enviou, os anexos (inclusive a pasta "Unify" do seu Google Drive, se estiver ligado) e o próprio login.</p>
   <p>Cópias de segurança automáticas do provedor podem levar algum tempo para sumir de vez.</p>
 
   <h2 id="direitos">9. Seus direitos</h2>
   <p>Pela LGPD, você pode:</p>
   <ul>
-    <li><b>Ver e levar seus dados:</b> "Baixar todos os meus dados" em Ajustes gera na hora um arquivo com tudo.</li>
+    <li><b>Ver e levar seus dados:</b> "Baixar todos os meus dados" em Ajustes gera na hora um arquivo com tudo. Os arquivos dos anexos ficam no aparelho e, se ligado, na pasta "Unify" do seu Google Drive, de onde você baixa quando quiser.</li>
     <li><b>Corrigir:</b> edite qualquer registro direto no app.</li>
     <li><b>Apagar:</b> apague registros, tudo do aparelho ou a conta inteira.</li>
     <li><b>Retirar o consentimento</b> e pedir informações sobre o uso dos seus dados, pelo contato abaixo.</li>
