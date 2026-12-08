@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-L03VvYYFKqpWt1TNTeR3b4terrGH0BDsndKUQFC1/44=' https://www.gstatic.com/firebasejs/13.4.0/ https://apis.google.com; connect-src https://*.googleapis.com https://www.gstatic.com; frame-src https://unify-e0dc8.firebaseapp.com https://accounts.google.com https://apis.google.com; style-src 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://www.gstatic.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tcnGK6s+1Hoyae2ULhDZgDm3/XzXpVpIUE+q8HG04Os=' https://www.gstatic.com/firebasejs/13.4.0/ https://apis.google.com; connect-src https://*.googleapis.com https://www.gstatic.com; frame-src https://unify-e0dc8.firebaseapp.com https://accounts.google.com https://apis.google.com; style-src 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com https://www.gstatic.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Unify · entrar com Google</title>
@@ -46,18 +46,24 @@
 // O app Unify (Windows ou Android) abre esta página com ?s=<sessão>#k=<chave>. A chave fica só depois do # (não vai para servidor nenhum).
 // Aqui a pessoa entra com o Google; o token vai cifrado com a chave para handoff/<sessão>, o app pega e entra sozinho.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { initializeAuth, inMemoryPersistence, browserPopupRedirectResolver, GoogleAuthProvider, signInWithPopup, getRedirectResult, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { initializeAuth, inMemoryPersistence, browserPopupRedirectResolver, GoogleAuthProvider, signInWithPopup, getRedirectResult, getAdditionalUserInfo, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const $ = (id) => document.getElementById(id);
 const say = (title, msg, cls = "") => { $("t").textContent = title; $("m").textContent = msg; $("m").className = cls; };
 // No celular o Chrome pode recarregar esta aba enquanto o Google abre em outra: guarda a sessão só nesta aba.
-let s = new URLSearchParams(location.search).get("s") || "";
-let k = new URLSearchParams(location.hash.slice(1)).get("k") || "";
+// d=1: só o acesso ao Google Drive (pasta do Unify). h: conta sugerida pelo app (vem depois do #).
+const qs = new URLSearchParams(location.search), hs = new URLSearchParams(location.hash.slice(1));
+let s = qs.get("s") || "", k = hs.get("k") || "", d = qs.get("d") === "1", h = hs.get("h") || "";
 try {
-  if (s && k) sessionStorage.setItem("unify-g", JSON.stringify({ s, k }));
-  else ({ s = "", k = "" } = JSON.parse(sessionStorage.getItem("unify-g") || "{}"));
+  if (s && k) sessionStorage.setItem("unify-g", JSON.stringify({ s, k, d, h }));
+  else ({ s = "", k = "", d = false, h = "" } = JSON.parse(sessionStorage.getItem("unify-g") || "{}"));
 } catch {}
+if (typeof h !== "string" || h.length > 200 || !/^[^\s@]+@[^\s@]+$/.test(h)) h = "";
+if (d) {
+  document.title = "Unify · Google Drive";
+  say("Ligar o Google Drive", "Seus anexos ficam numa pasta do Unify no seu Drive. O Unify só vê os arquivos que ele mesmo criou.");
+}
 history.replaceState(null, "", location.pathname); // tira a sessão e a chave da barra de endereço
 const android = /Android/i.test(navigator.userAgent);
 const code = (e) => { $("code").textContent = e?.code ? "Código: " + e.code : e?.message ? "Detalhe: " + String(e.message).slice(0, 120) : ""; };
@@ -85,11 +91,16 @@ if (!/^[0-9a-f]{32}$/.test(s) || k.length < 40) {
   go.onclick = async () => {
     go.disabled = true;
     $("code").textContent = "";
-    let cred = null;
+    let cred = null, ex = 0;
     try {
       const provider = new GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: "select_account" });
-      cred = GoogleAuthProvider.credentialFromResult(await signInWithPopup(auth, provider));
+      if (d) provider.addScope("https://www.googleapis.com/auth/drive.file");
+      provider.setCustomParameters(h ? { login_hint: h } : { prompt: "select_account" });
+      const r = await signInWithPopup(auth, provider);
+      cred = GoogleAuthProvider.credentialFromResult(r);
+      ex = Number(r?._tokenResponse?.oauthExpireIn) || 0;
+      // Só para o Drive: se o login criou uma conta nova no Unify, apaga (a pessoa não pediu conta aqui).
+      if (d && getAdditionalUserInfo(r)?.isNewUser) await r.user.delete().catch(() => {});
     } catch (e) {
       // Conta com duas etapas (ou e-mail já usado com senha): o app termina o login e pede o que faltar.
       cred = GoogleAuthProvider.credentialFromError(e);
@@ -107,13 +118,13 @@ if (!/^[0-9a-f]{32}$/.test(s) || k.length < 40) {
     try {
       const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt"]);
       const iv = crypto.getRandomValues(new Uint8Array(12));
-      const c = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify({ id: cred.idToken || null, at: cred.accessToken || null })));
+      const c = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(d ? { at: cred.accessToken || null, ex } : { id: cred.idToken || null, at: cred.accessToken || null })));
       await setDoc(doc(db, "handoff", s), { c: b64(c), iv: b64(iv), t: Date.now() });
       await signOut(auth).catch(() => {});
       try { sessionStorage.removeItem("unify-g"); } catch {}
       go.hidden = true;
       $("t").innerHTML = `<svg width="28" height="28" viewBox="0 0 24 24" style="vertical-align:-6px;margin-right:6px"><circle cx="12" cy="12" r="11" fill="#22c55e"/><path class="check" d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pronto!`;
-      $("m").textContent = "Pode voltar para o Unify: ele entra sozinho. Já pode fechar esta aba.";
+      $("m").textContent = d ? "Pode voltar para o Unify: ele envia e baixa os anexos sozinho. Já pode fechar esta aba." : "Pode voltar para o Unify: ele entra sozinho. Já pode fechar esta aba.";
       $("m").className = "ok";
       if (android) { // botão que abre o app de volta (o celular não volta sozinho)
         $("back").href = "intent:#Intent;package=app.unify.android;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;end";
