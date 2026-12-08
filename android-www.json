@@ -1,9 +1,9 @@
 {
-  "code": 1796751040,
-  "version": "1.0.25",
+  "code": 1796753036,
+  "version": "1.0.26",
   "minApk": 25,
-  "sha256": "1f65f13fda5c065fe186dbbd71845e6e65fc753be2ac3140d0136e78d3a9a02e",
-  "size": 1279965,
+  "sha256": "f5896ca676680dc10b86f4714d82caa5e11ba15eb0275511b23edacb8a3fd4c5",
+  "size": 1280350,
   "url": "https://dudu151.github.io/unify/android-www.zip",
-  "sig": "MEYCIQCIwXuDLvtVENsCeEuAb11+KaI34HveOTu0B8IJeWxMxAIhAM9K79x6kdpPFTwAREGqY20CcsFSfo2DzP1SgLGnWESt"
+  "sig": "MEUCIF79GiTv6BQZgFIx9oICYe9bMH2Ix1Aw67QoUjfLr4ekAiEAn32/aBx9AruQMZq1w/Voas8HzY8N9GZdCBNoyXyIJ5Y="
 }
