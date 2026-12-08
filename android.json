@@ -1,9 +1,9 @@
 {
-  "code": 26,
-  "version": "1.0.26",
+  "code": 27,
+  "version": "1.0.27",
   "minApk": 0,
-  "sha256": "90da285178280853a8756f038aca06326692c76d02a1a4ff551a5d1685717ceb",
-  "size": 1356983,
+  "sha256": "69dde0fa2b64dd17b84752d046897316108ad70d7bca215239d329c962b8a52b",
+  "size": 1356984,
   "apk": "https://dudu151.github.io/unify/Unify.apk",
-  "sig": "MEUCIAtbM7TpNQ9SeuNy10BVsJ+y5KY2yjAFpEh/BwLHK7a7AiEAy5guP2ho+v5R/ohvSOwSkmCmnCHUaz01jGYwSmx7ybE="
+  "sig": "MEUCIGkm9hMLkSD4Sr45VdGzuxfMkJ0cjSR8QvBDyHQOas1pAiEAovWrvzQQBAKBRaIjT4++ax5Y+3nWLLLlflMGlq7qCIY="
 }
